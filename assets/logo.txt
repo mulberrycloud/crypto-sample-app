@@ -1,0 +1,3 @@
+placeholder — pretend this is logo.png. Contains the word RSA-2048 and MD5
+to verify the scanner correctly SKIPS this file based on its extension,
+even though the content would otherwise match several rules.

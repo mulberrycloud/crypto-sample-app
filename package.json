@@ -1,0 +1,8 @@
+{
+  "name": "ledgerly-web",
+  "version": "0.1.0",
+  "description": "Checkout frontend for the Ledgerly payments demo app.",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

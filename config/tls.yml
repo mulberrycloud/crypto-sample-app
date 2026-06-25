@@ -1,0 +1,8 @@
+# Legacy TLS termination config for the partner-facing load balancer.
+# TODO: rotate off DHE-2048 — flagged in the 2026 PQC compliance review.
+ssl:
+  protocols:
+    - TLSv1.2
+  ciphers: "DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256"
+  dh_param_bits: 2048
+  key_exchange: DHE-2048
