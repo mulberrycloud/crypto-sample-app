@@ -2,6 +2,8 @@
 require "openssl"
 
 class ApiKey < ApplicationRecord
+  SIGNATURE_ALGORITHM = "ECDSA-P256"
+
   def self.generate_signing_key
     OpenSSL::PKey::EC.new("prime256v1")
   end

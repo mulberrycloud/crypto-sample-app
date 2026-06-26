@@ -4,19 +4,23 @@
 # over before the FAR deadline.
 module Crypto
   class PqcMigration
-    # ML-KEM-768 replaces the old ECDH key exchange in the mobile handshake.
+    KEM_ALGORITHM = "ML-KEM-768"
+    SIGNING_ALGORITHM = "ML-DSA-65"
+    ROOT_SIGNING_ALGORITHM = "SLH-DSA-SHA2-128s"
+
+    # Replaces the old ECDH key exchange in the mobile handshake.
     def self.generate_kem_keypair
-      MlKem768.generate_keypair
+      MlKem768.generate_keypair(algorithm: KEM_ALGORITHM)
     end
 
-    # ML-DSA-65 replaces ECDSA for webhook signing once partners opt in.
+    # Replaces ECDSA for webhook signing once partners opt in.
     def self.generate_signing_keypair
-      MlDsa65.generate_keypair
+      MlDsa65.generate_keypair(algorithm: SIGNING_ALGORITHM)
     end
 
-    # SLH-DSA-SHA2-128s is used for the long-lived root signing key.
+    # Used for the long-lived root signing key.
     def self.root_signing_algorithm
-      "SLH-DSA-SHA2-128s"
+      ROOT_SIGNING_ALGORITHM
     end
   end
 end
